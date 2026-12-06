@@ -176,7 +176,7 @@ function side(){const done=keys.filter(k=>best[k]>=70).length;$('pb').style.widt
 function show(i){cur=i;const l=L[i];$('page').innerHTML='<h1>'+l.n+'</h1>'+l.tx+'<h2>Özün cəhd et</h2><p class="sm">'+l.dm+'</p><div class="card" id="sb"></div><h2>Tapşırıqlar</h2><div id="exs"></div><div class="nav"><button class="btn" id="pv"'+(i?'':' disabled')+'>← Əvvəlki dərs</button><button class="btn p" id="nx"'+(i<L.length-1?'':' disabled')+'>Növbəti dərs →</button></div>';
  Grid($('sb'),l.demo,null,true);l.ex.forEach((x,j)=>{const d=document.createElement('div');d.className='card';$('exs').appendChild(d);Ex(d,i+'.'+j,x)});
  $('pv').onclick=()=>{location.hash='l'+i};$('nx').onclick=()=>{location.hash='l'+(i+2)};side();window.scrollTo(0,0)}
-function view(r){$('lv').hidden=!!r;$('rv').hidden=!r;$('n-l').setAttribute('aria-selected',!r);$('n-r').setAttribute('aria-selected',!!r)}
+function view(r){$('lv').style.display=r?'none':'';$('rv').style.display=r?'grid':'none';$('n-l').setAttribute('aria-selected',!r);$('n-r').setAttribute('aria-selected',!!r)}
 function route(){const h=location.hash;if(h==='#results'){view(1);results();side();window.scrollTo(0,0);return}const m=/^#l(\d+)$/.exec(h),i=m?Math.min(Math.max(+m[1]-1,0),L.length-1):0;view(0);show(i)}
 function results(){let done=0,n=0,att=0,rows='';L.forEach((l,i)=>l.ex.forEach((x,j)=>{const k=i+'.'+j,b=best[k],c=tryLog[k]||0;n++;att+=c;if(b>=70)done++;rows+='<tr><td>'+esc(x.t)+'</td><td>'+(b===undefined?'—':b+' / 100')+'</td><td>'+c+'</td><td>'+(b>=70?'Tamamlanıb':b>=0?'Davam edir':'Başlanmayıb')+'</td></tr>'}));
  const sc=Object.values(best),avg=sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):0;
