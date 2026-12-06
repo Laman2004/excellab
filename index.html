@@ -48,6 +48,7 @@ th.hl{background:var(--acs);color:var(--ac)}
 .fhd{position:absolute;width:9px;height:9px;background:var(--ac);border:1px solid var(--sf);cursor:crosshair;z-index:2}
 .fh{min-height:22px;margin-bottom:6px}
 .rt td{cursor:auto;user-select:text;white-space:normal;padding:6px 8px;height:auto}.rt th{width:auto;text-align:left;padding:6px 8px;font-size:13px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -113,7 +114,7 @@ function Grid(host,data,tg,free){const g={data:{...data},lock:new Set(free?[]:Ob
  function draw(){const [r1,c1,r2,c2]=rg();box.querySelectorAll('td').forEach(t=>{const r=+t.dataset.r,c=+t.dataset.c,v=raw(r,c)===''?'':val(g,cid(r,c));t.textContent=v===''?'':fmt(v);t.style.textAlign=typeof v==='number'?'right':'left';t.style.color=String(v)[0]==='#'?'var(--bad)':'';t.classList.toggle('rg',r>=r1&&r<=r2&&c>=c1&&c<=c2&&!(r===a.r&&c===a.c));t.classList.toggle('act',r===a.r&&c===a.c)});
   box.querySelectorAll('th[data-h]').forEach(t=>{const k=t.dataset.h,i=+k.slice(1);t.classList.toggle('hl',k[0]==='c'?i>=c1&&i<=c2:i>=r1&&i<=r2)});
   NB.value=r1===r2&&c1===c2?cid(a.r,a.c):cid(r1,c1)+':'+cid(r2,c2);if(!ed)FX.value=raw(a.r,a.c);
-  const t=td(r2,c2);HD.style.display=ed?'none':'block';HD.style.left=t.offsetLeft+t.offsetWidth-5+'px';HD.style.top=t.offsetTop+t.offsetHeight-5+'px';hint(null)}
+  const t=td(r2,c2);HD.style.display=ed?'none':'block';HD.style.left=t.offsetLeft+t.offsetWidth-5+'px';HD.style.top=t.offsetTop+t.offsetHeight-5+'px';hint(null);if(g.onchange)g.onchange()}
  function start(init,fx){if(g.lock.has(cid(a.r,a.c))){FH.textContent='Bu xana kilidlidir (tapşırığın başlanğıc datasıdır). Cavab xanalarını yaşıl fonlu xanalarda yazın.';return}ed=true;const t=td(a.r,a.c);E.style.cssText='display:block;left:'+t.offsetLeft+'px;top:'+t.offsetTop+'px;width:'+Math.max(t.offsetWidth,110)+'px;height:'+t.offsetHeight+'px';E.value=init!==undefined?init:raw(a.r,a.c);FX.value=E.value;HD.style.display='none';if(!fx){E.focus();E.setSelectionRange(E.value.length,E.value.length)}hint(act())}
  function stop(save){if(!ed)return;ed=false;pt=null;if(save)put(a.r,a.c,E.value);E.style.display='none';draw()}
  const mv=(dr,dc,ext)=>{const b=ext?en:a,n={r:Math.min(Math.max(b.r+dr,0),ROWS-1),c:Math.min(Math.max(b.c+dc,0),COLS.length-1)};if(ext)en=n;else{a=n;en={...n}}draw()};
@@ -152,18 +153,21 @@ function Grid(host,data,tg,free){const g={data:{...data},lock:new Set(free?[]:Ob
 const SK='excellab-v1';let best={},tryLog={};try{const s0=JSON.parse(localStorage.getItem(SK)||'{}');best=s0.best||{};tryLog=s0.tries||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify({best,tries:tryLog}))}catch(e){}};
 function Ex(host,key,x){host.innerHTML='<b>'+esc(x.t)+'</b><p style="margin:4px 0">'+esc(x.d)+'</p><div class="gh"></div><div class="row"><button class="btn p ck">Yoxla</button><button class="btn hn">İpucu (−10 bal)</button><button class="btn rs">Sıfırla</button><span class="sm mt"></span></div><div class="hs"></div><div class="fb" role="status"></div>';
- let g,hints,tries;const q=s=>host.querySelector(s),meta=()=>q('.mt').textContent='Cəhd: '+tries+' · İpucu: '+hints+'/3';
- const init=()=>{g=Grid(q('.gh'),x.data,x.tg);hints=0;tries=0;q('.hs').innerHTML='';q('.fb').className='fb';meta()};init();
+ let g,hints,tries,solved;const q=s=>host.querySelector(s),meta=()=>q('.mt').textContent='Cəhd: '+tries+' · İpucu: '+hints+'/3';
+ const grade=()=>{let sum=0,msg=[];x.tg.forEach(t=>{const v=val(g,t.c),raw=String(g.data[t.c]===undefined?'':g.data[t.c]).toUpperCase(),ok=typeof t.v==='number'?(typeof v==='number'&&Math.abs(v-t.v)<.01):v===t.v,uf=raw.includes(t.m);
+   if(ok&&uf)sum+=100;else if(ok){sum+=60;msg.push(t.c+': nəticə düzgündür, lakin düstur tələb olunan formada deyil ('+t.m+' istifadə edin).')}else msg.push(t.c+': gözlənilən nəticə alınmadı'+(String(v)[0]==='#'?' ('+v+')':'')+'.')});
+  const base=Math.round(sum/x.tg.length);return{base,msg,sc:base>0?Math.max(10,base-10*hints):0}};
+ const fbk=r=>{const fb=q('.fb');
+  if(r.base===100){fb.className='fb ok';fb.innerHTML='<b>Əla! '+r.sc+' bal.</b> Tapşırıq avtomatik tamamlandı'+(hints?' (ipucu cəriməsi: −'+10*hints+')':'')+'. Nəticəniz «Nəticələrim» bölməsinə yazıldı.'}
+  else if(r.base>0){fb.className='fb pt';fb.innerHTML='<b>Qismən: '+r.sc+' bal.</b><br>'+esc(r.msg.join(' | '))}
+  else{fb.className='fb no';fb.innerHTML='<b>Hələ düzgün deyil.</b><br>'+esc(r.msg.join(' | '))+'<br>İpucu düyməsindən istifadə edə bilərsiniz.'}};
+ const rec=sc=>{best[key]=Math.max(best[key]===undefined?-1:best[key],sc);tryLog[key]=(tryLog[key]||0)+1;save();side()};
+ const init=()=>{g=Grid(q('.gh'),x.data,x.tg);hints=0;tries=0;solved=false;q('.hs').innerHTML='';q('.fb').className='fb';meta();
+  g.onchange=()=>{const r=grade();if(r.base===100){if(!solved){solved=true;tries++;rec(r.sc);fbk(r);meta()}}else solved=false}};init();
  q('.rs').onclick=init;
  q('.hn').onclick=()=>{if(hints>=3)return;hints++;q('.hs').innerHTML=x.h.slice(0,hints).map((t,i)=>'<div class="hint"><b>İpucu '+(i+1)+':</b> '+esc(t)+'</div>').join('');meta()};
- q('.ck').onclick=()=>{if(document.activeElement.blur)document.activeElement.blur();tries++;let sum=0,msg=[];
-  x.tg.forEach(t=>{const v=val(g,t.c),raw=String(g.data[t.c]===undefined?'':g.data[t.c]).toUpperCase(),ok=typeof t.v==='number'?(typeof v==='number'&&Math.abs(v-t.v)<.01):v===t.v,uf=raw.includes(t.m);
-   if(ok&&uf)sum+=100;else if(ok){sum+=60;msg.push(t.c+': nəticə düzgündür, lakin düstur tələb olunan formada deyil ('+t.m+' istifadə edin).')}else msg.push(t.c+': gözlənilən nəticə alınmadı'+(String(v)[0]==='#'?' ('+v+')':'')+'.')});
-  const base=Math.round(sum/x.tg.length),sc=base>0?Math.max(10,base-10*hints):0,fb=q('.fb');best[key]=Math.max(best[key]===undefined?-1:best[key],sc);tryLog[key]=(tryLog[key]||0)+1;save();
-  if(base===100){fb.className='fb ok';fb.innerHTML='<b>Əla! '+sc+' bal.</b> Bütün xanalar düzgündür'+(hints?' (ipucu cəriməsi: −'+10*hints+')':'')+'.'}
-  else if(base>0){fb.className='fb pt';fb.innerHTML='<b>Qismən: '+sc+' bal.</b><br>'+esc(msg.join(' | '))}
-  else{fb.className='fb no';fb.innerHTML='<b>Hələ düzgün deyil.</b><br>'+esc(msg.join(' | '))+'<br>İpucu düyməsindən istifadə edə bilərsiniz.'}
-  meta();side()}}
+ q('.ck').onclick=()=>{if(document.activeElement.blur)document.activeElement.blur();const r=grade();
+  if(r.base===100){if(!solved){solved=true;tries++;rec(r.sc)}}else{tries++;rec(r.sc)}fbk(r);meta()}}
 let cur=0;
 const keys=[];L.forEach((l,i)=>l.ex.forEach((x,j)=>keys.push(i+'.'+j)));
 const lessonDone=i=>L[i].ex.every((x,j)=>best[i+'.'+j]>=70);
