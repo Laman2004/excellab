@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ExcelLab — Excel dərsləri və tapşırıqlar</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7f9;--sf:#fff;--tx:#1b1f24;--mu:#5b6573;--bd:#d9dee5;--ac:#1a7f4b;--acs:#e3f4ea;--bad:#b42318;--bads:#fde8e6;--warn:#9a6700;--warns:#fff4d6;--lock:#eef1f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14171b;--sf:#1e2227;--tx:#eceff3;--mu:#9aa5b3;--bd:#343a42;--ac:#4cc38a;--acs:#173626;--bad:#ff8a80;--bads:#3b1d1a;--warn:#f0c14b;--warns:#3a2f10;--lock:#272c33}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14171b;--sf:#1e2227;--tx:#eceff3;--mu:#9aa5b3;--bd:#343a42;--ac:#4cc38a;--acs:#173626;--bad:#ff8a80;--bads:#3b1d1a;--warn:#f0c14b;--warns:#3a2f10;--lock:#272c33}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:10px 20px;background:var(--ac);color:#fff}
+.logo{font-weight:700;font-size:19px}.logo small{font-weight:400;opacity:.85;margin-left:8px}
+.tabs{display:flex;gap:6px}button{font:inherit;color:inherit;cursor:pointer}
+.tab{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;padding:6px 14px;border-radius:8px}.tab[aria-selected=true]{background:#fff;color:#14532d}
+.btn{border:1px solid var(--bd);background:var(--sf);padding:8px 14px;border-radius:8px}.btn.p{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
+.btn:focus-visible,.tab:focus-visible,input:focus-visible,.lsn:focus-visible{outline:3px solid #f0c14b;outline-offset:1px}
+.wrapm{max-width:1220px;margin:0 auto;padding:16px;display:grid;grid-template-columns:270px 1fr;gap:16px}
+@media(max-width:860px){.wrapm{grid-template-columns:1fr}}
+aside{position:sticky;top:8px;align-self:start;max-height:calc(100vh - 16px);overflow:auto}
+@media(max-width:860px){aside{position:static;max-height:none}}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:14px}
+h1{font-size:28px;margin:0 0 6px}h2{font-size:21px;margin:22px 0 8px}h3{font-size:12px;margin:12px 0 6px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}
+.lsn{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:7px 8px;border-radius:8px}
+.lsn:hover{background:var(--bg)}.lsn[aria-current=true]{background:var(--acs);font-weight:600}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--bd);display:grid;place-items:center;font-size:11px;flex:none}.dot.done{background:var(--ac);border-color:var(--ac);color:#fff}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--lock);padding:1px 6px;border-radius:4px;font-size:.92em}
+.tip{border-left:4px solid var(--ac);background:var(--acs);padding:8px 12px;border-radius:4px;margin:12px 0}
+.fxrow{display:flex;gap:8px;align-items:center;margin:8px 0}.nb{width:56px;text-align:center;font-weight:600}.fx{flex:1;font-family:ui-monospace,Menlo,Consolas,monospace}
+input{font:inherit;color:inherit;background:var(--sf);border:1px solid var(--bd);border-radius:6px;padding:6px 8px}
+.wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:8px}table{border-collapse:collapse;width:100%;min-width:520px}
+th{background:var(--lock);font-weight:600;color:var(--mu);font-size:12px;padding:4px;border:1px solid var(--bd);width:15%}th.rn{width:34px}
+td{border:1px solid var(--bd);padding:0}td input{width:100%;border:0;border-radius:0;padding:6px 8px;background:transparent;min-width:70px}
+td.lk input{background:var(--lock);color:var(--mu)}td.tg input{background:var(--acs)}td.sel{outline:2px solid var(--ac);outline-offset:-2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}.sm{font-size:13px;color:var(--mu)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;display:none}.fb.ok{display:block;background:var(--acs);border:1px solid var(--ac)}.fb.no{display:block;background:var(--bads);border:1px solid var(--bad)}.fb.pt{display:block;background:var(--warns);border:1px solid var(--warn)}
+.hint{margin-top:8px;padding:8px 12px;border-left:4px solid var(--warn);background:var(--warns);border-radius:4px}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.kpi b{display:block;font-size:26px}.kpi span{color:var(--mu);font-size:13px}
+.hb{display:grid;grid-template-columns:minmax(120px,220px) 1fr 40px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.wrap{position:relative}
+td{height:30px;padding:0 8px;cursor:cell;user-select:none;white-space:nowrap;min-width:70px}
+td.rg{background:rgba(26,127,75,.18)}td.act{outline:2px solid var(--ac);outline-offset:-2px}
+th.hl{background:var(--acs);color:var(--ac)}
+.ed{position:absolute;z-index:3;border:2px solid var(--ac);border-radius:0;padding:0 7px;font:inherit;background:var(--sf);box-sizing:border-box}
+.fhd{position:absolute;width:9px;height:9px;background:var(--ac);border:1px solid var(--sf);cursor:crosshair;z-index:2}
+.fh{min-height:22px;margin-bottom:6px}
+.rt td{cursor:auto;user-select:text;white-space:normal;padding:6px 8px;height:auto}.rt th{width:auto;text-align:left;padding:6px 8px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">ExcelLab<small>Excel dərsləri və tapşırıqlar · demo</small></div>
+  <nav class="tabs" aria-label="Naviqasiya"><button class="tab" id="n-l" aria-selected="true">Dərslər</button><button class="tab" id="n-r" aria-selected="false">Nəticələrim</button></nav>
+</header>
+<div class="wrapm" id="lv">
+  <aside class="card"><b>Mövzular</b><div class="bar" style="margin:8px 0 4px" aria-hidden="true"><i id="pb" style="width:0"></i></div><div class="sm" id="pt"></div><div id="list"></div></aside>
+  <main id="page"></main>
+</div>
+<div class="wrapm" id="rv" hidden style="grid-template-columns:1fr"><section class="card" id="rb"></section></div>
+<script>
+const COLS=['A','B','C','D','E','F'],ROWS=9,$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const fmt=v=>typeof v==='number'?(Number.isInteger(v)?String(v):String(Math.round(v*100)/100)):String(v);
+const L=[
+{n:'1. Excel ilə tanışlıq',tx:'<p>Excel faylı <b>iş kitabı</b> adlanır, o isə <b>vərəqlərdən</b> ibarətdir. Vərəq sətirlərdən (1, 2, 3…) və sütunlardan (A, B, C…) təşkil olunub. Sətir və sütunun kəsişməsi <b>xanadır</b>; ünvanı <code>B3</code> kimi yazılır.</p><p>Xanaya mətn, ədəd və ya <b>düstur</b> yazmaq olar. Düstur həmişə <code>=</code> işarəsi ilə başlayır. Riyazi operatorlar: <code>+</code> <code>-</code> <code>*</code> <code>/</code> <code>^</code>.</p><div class="tip">Nümunə: <code>=B2*C2</code> — B2 və C2 xanalarının hasilini hesablayır. Xanalar dəyişəndə nəticə avtomatik yenilənir.</div>',dm:'D2 xanasında hasil düsturu var. B2 və ya C2-ni dəyişin.',demo:{A1:'Məhsul',B1:'Qiymət',C1:'Say',D1:'Cəmi',A2:'Çay',B2:3,C2:4,D2:'=B2*C2'},
+ex:[{t:'Tapşırıq 1.1 — Hasil',d:'B4 xanasına B2 (qiymət) və B3 (say) xanalarının hasilini düstur kimi yazın.',data:{A2:'Qiymət',B2:8,A3:'Say',B3:5,A4:'Cəmi'},tg:[{c:'B4',v:40,m:'='}],h:['Düstur = ilə başlayır.','Xana ünvanlarını istifadə edin, ədədləri özünüz yazmayın.','Cavab: =B2*B3']}]},
+{n:'2. Düsturlar və xana ünvanları',tx:'<p>Düsturu başqa xanalara köçürəndə ünvanlar <b>nisbi</b> olaraq dəyişir: <code>B2</code> aşağı köçürüldükdə <code>B3</code> olur. Ünvanı sabitləmək üçün <b>mütləq ünvan</b> işlədilir: <code>$D$2</code> (sütun və sətir dəyişmir).</p><div class="tip">F4 düyməsi ünvanı <code>$</code> ilə sabitləyir. Vergi faizi kimi tək xanada saxlanan dəyər üçün mütləq ünvan işlədin.</div>',dm:'C2 düsturu mütləq ünvan işlədir: =B2*$D$2.',demo:{A1:'Məhsul',B1:'Qiymət',C1:'ƏDV',D1:'Faiz',A2:'Çay',B2:100,C2:'=B2*$D$2',D2:0.18},
+ex:[{t:'Tapşırıq 2.1 — ƏDV',d:'C2:C4 xanalarında hər qiymətin ƏDV-sini (B sütunu × D2) mütləq ünvanla hesablayın.',data:{A1:'Məhsul',B1:'Qiymət',C1:'ƏDV',D1:'Faiz',A2:'Çay',B2:100,A3:'Qəhvə',B3:200,A4:'Şəkər',B4:50,D2:0.18},tg:[{c:'C2',v:18,m:'$'},{c:'C3',v:36,m:'$'},{c:'C4',v:9,m:'$'}],h:['Faiz D2 xanasındadır və dəyişməməlidir.','$D$2 kimi yazın.','Cavab: =B2*$D$2 (sonra C3, C4 üçün də)']}]},
+{n:'3. SUM və AVERAGE',tx:'<p><code>SUM</code> funksiyası ədədlərin cəmini, <code>AVERAGE</code> isə ortasını tapır. Diapazon iki nöqtə ilə yazılır: <code>B2:B6</code> — B2-dən B6-ya qədər bütün xanalar.</p><div class="tip">Sintaksis: <code>=SUM(B2:B6)</code> və <code>=AVERAGE(B2:B6)</code>. Arqumentlər <code>;</code> və ya <code>,</code> ilə ayrılır.</div>',dm:'B7-də SUM, B8-də AVERAGE var.',demo:{A1:'Ay',B1:'Satış',A2:'Yan',B2:120,A3:'Fev',B3:85,A4:'Mar',B4:200,A5:'Apr',B5:150,A6:'May',B6:95,A7:'Cəmi',B7:'=SUM(B2:B6)',A8:'Orta',B8:'=AVERAGE(B2:B6)'},
+ex:[{t:'Tapşırıq 3.1 — Cəm',d:'B2:B6 satışlarının cəmini B7 xanasına SUM ilə yazın.',data:{A1:'Ay',B1:'Satış',A2:'Yan',B2:120,A3:'Fev',B3:85,A4:'Mar',B4:200,A5:'Apr',B5:150,A6:'May',B6:95,A7:'Cəmi'},tg:[{c:'B7',v:650,m:'SUM('}],h:['Cəm üçün SUM işlədin.','=SUM( ... )','Cavab: =SUM(B2:B6)']},
+{t:'Tapşırıq 3.2 — Orta',d:'Tələbələrin ballarının ortasını B6 xanasına AVERAGE ilə yazın.',data:{A1:'Tələbə',B1:'Bal',A2:'Aytən',B2:70,A3:'Rəşad',B3:85,A4:'Samirə',B4:90,A5:'Elnur',B5:60,A6:'Orta'},tg:[{c:'B6',v:76.25,m:'AVERAGE('}],h:['Funksiya adı AVERAGE-dir.','Diapazon B2:B5.','Cavab: =AVERAGE(B2:B5)']}]},
+{n:'4. MIN, MAX və COUNT',tx:'<p><code>MAX</code> ən böyük, <code>MIN</code> ən kiçik dəyəri qaytarır, <code>COUNT</code> isə diapazonda neçə <b>ədəd</b> olduğunu sayır (mətn xanaları sayılmır).</p><div class="tip">Nümunə: <code>=MAX(B2:B6)</code>, <code>=MIN(B2:B6)</code>, <code>=COUNT(B2:B6)</code>.</div>',dm:'B7, B8 və B9 xanalarını nəzərdən keçirin.',demo:{A1:'Gün',B1:'Temp.',A2:'B.e.',B2:14,A3:'Ç.a.',B3:9,A4:'Çər.',B4:31,A5:'C.a.',B5:22,A6:'Cümə',B6:17,A7:'Ən yüksək',B7:'=MAX(B2:B6)',A8:'Ən aşağı',B8:'=MIN(B2:B6)',A9:'Say',B9:'=COUNT(B2:B6)'},
+ex:[{t:'Tapşırıq 4.1 — Ekstremumlar',d:'B7-yə ən yüksək (MAX), B8-ə ən aşağı (MIN), B9-a ölçmələrin sayını (COUNT) yazın.',data:{A1:'Gün',B1:'Temp.',A2:'B.e.',B2:14,A3:'Ç.a.',B3:9,A4:'Çər.',B4:31,A5:'C.a.',B5:22,A6:'Cümə',B6:17,A7:'Ən yüksək',A8:'Ən aşağı',A9:'Say'},tg:[{c:'B7',v:31,m:'MAX('},{c:'B8',v:9,m:'MIN('},{c:'B9',v:5,m:'COUNT('}],h:['Hər üçünün diapazonu B2:B6-dır.','MAX, MIN və COUNT işlədin.','Cavab: =MAX(B2:B6), =MIN(B2:B6), =COUNT(B2:B6)']}]},
+{n:'5. Məntiqi funksiya IF',tx:'<p><code>IF</code> şərti yoxlayır: şərt doğrudursa bir nəticə, yanlışdırsa başqa nəticə qaytarır. Müqayisə operatorları: <code>=</code> <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code> <code>&lt;&gt;</code>. Mətn dırnaq içində yazılır.</p><div class="tip">Sintaksis: <code>=IF(şərt; doğrudursa; yanlışdırsa)</code>. Nümunə: <code>=IF(B2&gt;=50;"Keçdi";"Kəsildi")</code>.</div>',dm:'C2 xanasında IF düsturu var. B2-ni 50-dən yuxarı/aşağı edin.',demo:{A1:'Tələbə',B1:'Bal',C1:'Nəticə',A2:'Nigar',B2:45,C2:'=IF(B2>=50;"Keçdi";"Kəsildi")'},
+ex:[{t:'Tapşırıq 5.1 — Keçid balı',d:'Bal 50 və ya daha çoxdursa «Keçdi», əks halda «Kəsildi» yazın (C2:C5).',data:{A1:'Tələbə',B1:'Bal',C1:'Nəticə',A2:'Nigar',B2:45,A3:'Kamran',B3:72,A4:'Leyla',B4:38,A5:'Orxan',B5:90},tg:[{c:'C2',v:'Kəsildi',m:'IF('},{c:'C3',v:'Keçdi',m:'IF('},{c:'C4',v:'Kəsildi',m:'IF('},{c:'C5',v:'Keçdi',m:'IF('}],h:['IF üç hissədən ibarətdir.','Şərt: B2>=50.','Cavab: =IF(B2>=50;"Keçdi";"Kəsildi")']}]},
+{n:'6. Axtarış: VLOOKUP',tx:'<p><code>VLOOKUP</code> axtarılan dəyəri cədvəlin <b>birinci sütununda</b> tapır və həmin sətirdən istədiyiniz sütunun dəyərini qaytarır.</p><div class="tip">Sintaksis: <code>=VLOOKUP(axtarılan; cədvəl; sütun_nömrəsi; 0)</code>. Axırıncı <code>0</code> dəqiq uyğunluq deməkdir. Cədvəl ünvanını <code>$D$2:$E$4</code> kimi sabitləyin.</div>',dm:'B2 xanası A2 koduna görə qiyməti D2:E4 cədvəlindən gətirir.',demo:{A1:'Kod',B1:'Qiymət',A2:'P2',B2:'=VLOOKUP(A2;$D$2:$E$4;2;0)',D1:'Kod',E1:'Qiymət',D2:'P1',E2:12,D3:'P2',E3:18,D4:'P3',E4:25},
+ex:[{t:'Tapşırıq 6.1 — Qiymət tapmaq',d:'A sütunundakı koda görə qiyməti D2:E4 cədvəlindən B2:B4 xanalarına gətirin.',data:{A1:'Kod',B1:'Qiymət',A2:'P3',A3:'P1',A4:'P2',D1:'Kod',E1:'Qiymət',D2:'P1',E2:12,D3:'P2',E3:18,D4:'P3',E4:25},tg:[{c:'B2',v:25,m:'VLOOKUP('},{c:'B3',v:12,m:'VLOOKUP('},{c:'B4',v:18,m:'VLOOKUP('}],h:['Cədvəlin birinci sütunu koddur, qiymət 2-ci sütundadır.','$D$2:$E$4 və 0 işlədin.','Cavab: =VLOOKUP(A2;$D$2:$E$4;2;0)']}]},
+{n:'7. Şərti cəm: SUMIF',tx:'<p><code>SUMIF</code> yalnız şərtə uyğun sətirlərin cəmini tapır: şərt diapazonu, şərt və cəmlənəcək diapazon göstərilir.</p><div class="tip">Sintaksis: <code>=SUMIF(şərt_diapazonu; şərt; cəm_diapazonu)</code>. Nümunə: <code>=SUMIF(A2:A6;"Bakı";B2:B6)</code>.</div>',dm:'B8 yalnız «Bakı» satışlarını toplayır.',demo:{A1:'Şəhər',B1:'Satış',A2:'Bakı',B2:100,A3:'Gəncə',B3:80,A4:'Bakı',B4:120,A5:'Sumqayıt',B5:60,A6:'Bakı',B6:90,A8:'Bakı cəmi',B8:'=SUMIF(A2:A6;"Bakı";B2:B6)'},
+ex:[{t:'Tapşırıq 7.1 — Şəhər üzrə cəm',d:'«Gəncə» şəhərinin satışlarının cəmini B8 xanasına SUMIF ilə yazın.',data:{A1:'Şəhər',B1:'Satış',A2:'Bakı',B2:100,A3:'Gəncə',B3:80,A4:'Gəncə',B4:120,A5:'Sumqayıt',B5:60,A6:'Gəncə',B6:90,A8:'Gəncə cəmi'},tg:[{c:'B8',v:290,m:'SUMIF('}],h:['Üç arqument lazımdır.','Şərt "Gəncə" dırnaq içindədir.','Cavab: =SUMIF(A2:A6;"Gəncə";B2:B6)']}]},
+{n:'8. ROUND və iç-içə funksiyalar',tx:'<p><code>ROUND(ədəd; onluq_sayı)</code> ədədi yuvarlaqlaşdırır. Funksiyalar bir-birinin içində işlədilə bilər: əvvəl daxili, sonra xarici funksiya hesablanır.</p><div class="tip">Nümunə: <code>=ROUND(AVERAGE(B2:B5);1)</code> — əvvəl orta tapılır, sonra 1 onluğa yuvarlaqlaşdırılır.</div>',dm:'B3 böləndə yuvarlaqlaşdırma görünür.',demo:{A1:'Gəlir',B1:10,A2:'Nəfər',B2:3,A3:'Nəfər başına',B3:'=ROUND(B1/B2;2)'},
+ex:[{t:'Tapşırıq 8.1 — Yuvarlaqlaşdırma',d:'B3 xanasına B1/B2 nəticəsini 2 onluq dəqiqliklə ROUND ilə yazın.',data:{A1:'Gəlir',B1:10,A2:'Nəfər',B2:3,A3:'Nəfər başına'},tg:[{c:'B3',v:3.33,m:'ROUND('}],h:['ROUND iki arqument alır.','Bölmə B1/B2-dir.','Cavab: =ROUND(B1/B2;2)']},
+{t:'Tapşırıq 8.2 — İç-içə',d:'B6 xanasına ballar ortasını 1 onluğa yuvarlaqlaşdırılmış halda yazın (ROUND + AVERAGE).',data:{A1:'Bal',B2:70,B3:85,B4:91,B5:63,A6:'Orta'},tg:[{c:'B6',v:77.3,m:'ROUND('}],h:['AVERAGE ROUND-un içində olmalıdır.','Diapazon B2:B5.','Cavab: =ROUND(AVERAGE(B2:B5);1)']}]}
+];
+const RE=/("[^"]*")|(\$?[A-Z]{1,2}\$?\d+:\$?[A-Z]{1,2}\$?\d+)|([A-Z][A-Z0-9.]*)\(|(\$?[A-Z]{1,2}\$?\d+)|(<>)|(;)|(\^)|(=)/gi;
+function calc(g,id,d=0){const r=g.data[id];if(d>25)throw Error('#DÖVR');if(r===undefined||r==='')return 0;if(typeof r==='number')return r;if(r[0]==='=')return ev(g,r.slice(1),d);const n=Number(r);return isNaN(n)?r:n}
+function ev(g,f,d){const js=f.replace(RE,(m,s,rg,fn,ce,ne,sc,ca,eq,o)=>s||(rg?'R("'+rg.replace(/\$/g,'').toUpperCase().replace(':','","')+'")':fn?'F.'+fn.toUpperCase()+'(':ce?'C("'+ce.replace(/\$/g,'').toUpperCase()+'")':ne?'!=':sc?',':ca?'**':(['<','>','!'].includes(f[o-1])?'=':'==')));
+ const C=id=>{const v=calc(g,id,d+1);if(typeof v==='string'&&v[0]==='#')throw Error(v);return v};
+ const R=(a,b)=>{const p=x=>[x.match(/[A-Z]+/)[0],+x.match(/\d+/)[0]],[c1,r1]=p(a),[c2,r2]=p(b),out=[];for(let r=r1;r<=r2;r++){const row=[];for(let c=COLS.indexOf(c1);c<=COLS.indexOf(c2);c++)row.push(C(COLS[c]+r));out.push(row)}return out};
+ const fl=a=>a.flat(2),nm=a=>fl(a).filter(x=>typeof x==='number');
+ const F={SUM:(...a)=>nm(a).reduce((x,y)=>x+y,0),AVERAGE:(...a)=>{const n=nm(a);if(!n.length)throw Error('#DIV/0!');return n.reduce((x,y)=>x+y,0)/n.length},MIN:(...a)=>Math.min(...nm(a)),MAX:(...a)=>Math.max(...nm(a)),COUNT:(...a)=>nm(a).length,IF:(c,a,b)=>c?a:(b===undefined?false:b),ROUND:(x,n=0)=>Math.round(x*10**n)/10**n,VLOOKUP:(k,t,i,m)=>{const r=t.find(x=>x[0]==k);if(!r)throw Error('#N/A');return r[i-1]},SUMIF:(r,c,s)=>{r=fl([r]);s=fl([s||r]);return r.reduce((a,x,i)=>x==c?a+(+s[i]||0):a,0)}};
+ try{return new Function('C','R','F','return '+js)(C,R,F)}catch(e){if(e.message[0]==='#')throw e;throw Error('#XƏTA!')}}
+const val=(g,id)=>{try{return calc(g,id)}catch(e){return e.message}};
+const COLORS=['#1a73e8','#c5221f','#9334e6','#e37400'],DEF='F2 — redaktə · F4 — ünvanı sabitlə ($) · düstur yazarkən xanaya klik et və ya sürüşdür, ünvan əlavə olunur · sağ-aşağı kvadratı çəkərək düsturu köçür',
+SYN={SUM:'SUM(ədəd1; [ədəd2]; …) — cəm',AVERAGE:'AVERAGE(ədəd1; [ədəd2]; …) — orta',MIN:'MIN(ədəd1; …) — ən kiçik',MAX:'MAX(ədəd1; …) — ən böyük',COUNT:'COUNT(dəyər1; …) — ədədlərin sayı',IF:'IF(şərt; doğrudursa; yanlışdırsa)',ROUND:'ROUND(ədəd; onluq_sayı)',VLOOKUP:'VLOOKUP(axtarılan; cədvəl; sütun_nömrəsi; 0)',SUMIF:'SUMIF(şərt_diapazonu; şərt; cəm_diapazonu)'};
+const cid=(r,c)=>COLS[c]+(r+1),pid=s=>{const m=/\$?([A-Z]+)\$?(\d+)/i.exec(s);return{r:+m[2]-1,c:COLS.indexOf(m[1].toUpperCase())}};
+function shiftF(f,dr,dc){return f.split(/("[^"]*")/).map((p,i)=>i%2?p:p.replace(/(\$?)([A-Z]{1,2})(\$?)(\d+)(?![\d(])/gi,(m,a,c,b,r)=>{let ci=COLS.indexOf(c.toUpperCase()),ri=+r;if(!a)ci+=dc;if(!b)ri+=dr;return ci<0||ci>=COLS.length||ri<1||ri>ROWS?'#REF!':a+COLS[ci]+b+ri})).join('')}
+function Grid(host,data,tg,free){const g={data:{...data},lock:new Set(free?[]:Object.keys(data))},tgs=new Set((tg||[]).map(x=>x.c)),box=document.createElement('div');host.replaceChildren(box);
+ let a={r:0,c:0},en={r:0,c:0},ed=false,pt=null,drag=null,clip=null;
+ let h='<div class="fxrow"><input class="nb" readonly aria-label="Xana adı"><i>fx</i><input class="fx" aria-label="Düstur sətri" placeholder="Xananı seçin və yazın" autocomplete="off"></div><div class="fh sm"></div><div class="wrap" tabindex="0" aria-label="Cədvəl: ox düymələri ilə gəzin, yazmağa başlayın"><table><tr><th class="rn"></th>'+COLS.map((c,i)=>'<th data-h="c'+i+'">'+c+'</th>').join('')+'</tr>';
+ for(let r=0;r<ROWS;r++)h+='<tr><th class="rn" data-h="r'+r+'">'+(r+1)+'</th>'+COLS.map((c,ci)=>{const id=cid(r,ci);return '<td data-r="'+r+'" data-c="'+ci+'" class="'+(g.lock.has(id)?'lk':tgs.has(id)?'tg':'')+'"></td>'}).join('')+'</tr>';
+ box.innerHTML=h+'</table><input class="ed" style="display:none" autocomplete="off" aria-label="Xana redaktoru"><div class="fhd" style="display:none"></div></div>';
+ const q=s=>box.querySelector(s),W=q('.wrap'),E=q('.ed'),FX=q('.fx'),NB=q('.nb'),FH=q('.fh'),HD=q('.fhd'),td=(r,c)=>q('td[data-r="'+r+'"][data-c="'+c+'"]');
+ const rg=()=>[Math.min(a.r,en.r),Math.min(a.c,en.c),Math.max(a.r,en.r),Math.max(a.c,en.c)],raw=(r,c)=>{const v=g.data[cid(r,c)];return v===undefined?'':String(v)},act=()=>document.activeElement===FX?FX:E;
+ const put=(r,c,v)=>{if(r<0||c<0||r>=ROWS||c>=COLS.length)return;const id=cid(r,c);if(g.lock.has(id))return;if(v==='')delete g.data[id];else g.data[id]=v};
+ const each=f=>{const [r1,c1,r2,c2]=rg();for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++)f(r,c)};
+ function hint(inp){box.querySelectorAll('td').forEach(t=>t.style.boxShadow='');if(!inp||!inp.value.startsWith('=')){FH.textContent=DEF;return}
+  const v=inp.value,s=v.slice(0,inp.selectionStart),st=[];let x;const re=/([A-Za-z]+)\(|\)/g;while(x=re.exec(s)){x[1]?st.push(x[1].toUpperCase()):st.pop()}
+  const top=st.pop(),w=/[A-Za-z]+$/.exec(s),ls=w?Object.keys(SYN).filter(k=>k.startsWith(w[0].toUpperCase())):[];FH.textContent=top&&SYN[top]?SYN[top]:ls.length?'Funksiyalar: '+ls.join(', '):DEF;
+  let i=0;const r2=/(\$?[A-Z]{1,2}\$?\d+)(?::(\$?[A-Z]{1,2}\$?\d+))?/gi;while(x=r2.exec(v)){const p=pid(x[1]),q2=x[2]?pid(x[2]):p,col=COLORS[i++%4];for(let r=Math.min(p.r,q2.r);r<=Math.max(p.r,q2.r);r++)for(let c=Math.min(p.c,q2.c);c<=Math.max(p.c,q2.c);c++){const t=td(r,c);if(t)t.style.boxShadow='inset 0 0 0 2px '+col}}}
+ function draw(){const [r1,c1,r2,c2]=rg();box.querySelectorAll('td').forEach(t=>{const r=+t.dataset.r,c=+t.dataset.c,v=raw(r,c)===''?'':val(g,cid(r,c));t.textContent=v===''?'':fmt(v);t.style.textAlign=typeof v==='number'?'right':'left';t.style.color=String(v)[0]==='#'?'var(--bad)':'';t.classList.toggle('rg',r>=r1&&r<=r2&&c>=c1&&c<=c2&&!(r===a.r&&c===a.c));t.classList.toggle('act',r===a.r&&c===a.c)});
+  box.querySelectorAll('th[data-h]').forEach(t=>{const k=t.dataset.h,i=+k.slice(1);t.classList.toggle('hl',k[0]==='c'?i>=c1&&i<=c2:i>=r1&&i<=r2)});
+  NB.value=r1===r2&&c1===c2?cid(a.r,a.c):cid(r1,c1)+':'+cid(r2,c2);if(!ed)FX.value=raw(a.r,a.c);
+  const t=td(r2,c2);HD.style.display=ed?'none':'block';HD.style.left=t.offsetLeft+t.offsetWidth-5+'px';HD.style.top=t.offsetTop+t.offsetHeight-5+'px';hint(null)}
+ function start(init,fx){if(g.lock.has(cid(a.r,a.c))){FH.textContent='Bu xana kilidlidir (tapşırığın başlanğıc datasıdır). Cavab xanalarını yaşıl fonlu xanalarda yazın.';return}ed=true;const t=td(a.r,a.c);E.style.cssText='display:block;left:'+t.offsetLeft+'px;top:'+t.offsetTop+'px;width:'+Math.max(t.offsetWidth,110)+'px;height:'+t.offsetHeight+'px';E.value=init!==undefined?init:raw(a.r,a.c);FX.value=E.value;HD.style.display='none';if(!fx){E.focus();E.setSelectionRange(E.value.length,E.value.length)}hint(act())}
+ function stop(save){if(!ed)return;ed=false;pt=null;if(save)put(a.r,a.c,E.value);E.style.display='none';draw()}
+ const mv=(dr,dc,ext)=>{const b=ext?en:a,n={r:Math.min(Math.max(b.r+dr,0),ROWS-1),c:Math.min(Math.max(b.c+dc,0),COLS.length-1)};if(ext)en=n;else{a=n;en={...n}}draw()};
+ const sync=inp=>{(inp===E?FX:E).value=inp.value;hint(inp)};
+ function ins(inp,txt,r,c){let s=inp.selectionStart,e=inp.selectionEnd;if(pt&&s===pt.e){s=pt.s;e=pt.e}inp.value=inp.value.slice(0,s)+txt+inp.value.slice(e);const n=s+txt.length;inp.setSelectionRange(n,n);pt={s,e:n,r,c};sync(inp)}
+ const pm=inp=>inp.value[0]==='='&&inp.selectionStart===inp.selectionEnd&&((pt&&inp.selectionStart===pt.e)||'=(;,+-*/^<>&'.includes(inp.value[inp.selectionStart-1]||''));
+ function f4(inp){const v=inp.value,p=inp.selectionStart,re=/(\$?)([A-Z]{1,2})(\$?)(\d+)/gi;let m;while(m=re.exec(v)){const s=m.index,e=s+m[0].length;if(p>=s&&p<=e){const C=m[2].toUpperCase(),n=!m[1]&&!m[3]?'$'+C+'$'+m[4]:m[1]&&m[3]?C+'$'+m[4]:!m[1]&&m[3]?'$'+C+m[4]:C+m[4];inp.value=v.slice(0,s)+n+v.slice(e);inp.setSelectionRange(s+n.length,s+n.length);if(pt&&pt.s===s)pt.e=s+n.length;sync(inp);return}}}
+ W.addEventListener('mousedown',e=>{if(e.target===HD){e.preventDefault();drag={fill:1};return}const t=e.target.closest('td');if(!t)return;const r=+t.dataset.r,c=+t.dataset.c;
+  if(ed&&pm(act())){e.preventDefault();drag={pt:1,r,c};ins(act(),cid(r,c),r,c);return}
+  if(ed)stop(true);e.preventDefault();W.focus();if(e.shiftKey)en={r,c};else{a={r,c};en={r,c}}drag={sel:1};draw()});
+ W.addEventListener('dblclick',e=>{if(e.target.closest('td')){en={...a};start()}});
+ const mm=e=>{if(!box.isConnected){document.removeEventListener('mousemove',mm);document.removeEventListener('mouseup',mu);return}if(!drag)return;const t=e.target.closest&&e.target.closest('td');if(!t||!box.contains(t))return;const r=+t.dataset.r,c=+t.dataset.c;
+  if(drag.sel){en={r,c};draw()}else if(drag.pt){const s=cid(Math.min(r,drag.r),Math.min(c,drag.c)),f=cid(Math.max(r,drag.r),Math.max(c,drag.c));ins(act(),s===f?s:s+':'+f,r,c)}else if(drag.fill)drag.t={r,c}};
+ const mu=()=>{if(drag&&drag.fill&&drag.t){const [r1,c1,r2,c2]=rg(),T=drag.t,dr=T.r-r2,dc=T.c-c2;
+  if(Math.abs(dr)>=Math.abs(dc)&&dr>0){for(let c=c1;c<=c2;c++)for(let r=r2+1;r<=T.r;r++){const sr=r1+((r-r1)%(r2-r1+1)),v=raw(sr,c);put(r,c,v[0]==='='?shiftF(v,r-sr,0):v)}en={r:T.r,c:c2}}
+  else if(dc>0){for(let r=r1;r<=r2;r++)for(let c=c2+1;c<=T.c;c++){const sc=c1+((c-c1)%(c2-c1+1)),v=raw(r,sc);put(r,c,v[0]==='='?shiftF(v,0,c-sc):v)}en={r:r2,c:T.c}}draw()}drag=null};
+ document.addEventListener('mousemove',mm);document.addEventListener('mouseup',mu);
+ box.addEventListener('keydown',e=>{const t=e.target,k=e.key,D={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[k];
+  if(t===E||t===FX){if(k==='Enter'||k==='Tab'){e.preventDefault();stop(true);W.focus();k==='Enter'?mv(e.shiftKey?-1:1,0):mv(0,e.shiftKey?-1:1);return}
+   if(k==='Escape'){e.preventDefault();stop(false);W.focus();return}
+   if(k==='F4'){e.preventDefault();f4(t);return}
+   if(D&&pm(t)){e.preventDefault();const b=pt?{r:pt.r,c:pt.c}:a,r=Math.min(Math.max(b.r+D[0],0),ROWS-1),c=Math.min(Math.max(b.c+D[1],0),COLS.length-1);ins(t,cid(r,c),r,c);return}
+   if(D&&t===E&&D[0]){e.preventDefault();stop(true);W.focus();mv(D[0],0)}return}
+  if(t!==W)return;const ctl=e.ctrlKey||e.metaKey;
+  if(D){e.preventDefault();mv(D[0],D[1],e.shiftKey)}
+  else if(k==='Enter'){e.preventDefault();mv(e.shiftKey?-1:1,0)}else if(k==='Tab'){e.preventDefault();mv(0,e.shiftKey?-1:1)}else if(k==='F2'){e.preventDefault();en={...a};start()}
+  else if(k==='Delete'||k==='Backspace'){e.preventDefault();each((r,c)=>put(r,c,''));draw()}
+  else if(ctl&&k==='c'){e.preventDefault();clip={v:raw(a.r,a.c),r:a.r,c:a.c}}
+  else if(ctl&&k==='v'&&clip){e.preventDefault();each((r,c)=>put(r,c,clip.v[0]==='='?shiftF(clip.v,r-clip.r,c-clip.c):clip.v));draw()}
+  else if(ctl&&k==='d'){e.preventDefault();const [r1,c1,r2]=rg();for(let c=c1;c<=rg()[3];c++)for(let r=r1+1;r<=r2;r++){const v=raw(r1,c);put(r,c,v[0]==='='?shiftF(v,r-r1,0):v)}draw()}
+  else if(k.length===1&&!ctl&&!e.altKey){e.preventDefault();en={...a};start(k)}});
+ E.addEventListener('input',()=>{pt=null;sync(E)});E.addEventListener('keyup',()=>hint(E));E.addEventListener('click',()=>hint(E));
+ FX.addEventListener('focus',()=>{if(!ed)start(undefined,true)});FX.addEventListener('input',()=>{pt=null;if(!ed)start(FX.value,true);E.value=FX.value;hint(FX)});
+ box.addEventListener('focusout',e=>{if(ed&&!box.contains(e.relatedTarget))stop(true)});
+ draw();return g}
+const SK='excellab-v1';let best={},tryLog={};try{const s0=JSON.parse(localStorage.getItem(SK)||'{}');best=s0.best||{};tryLog=s0.tries||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify({best,tries:tryLog}))}catch(e){}};
+function Ex(host,key,x){host.innerHTML='<b>'+esc(x.t)+'</b><p style="margin:4px 0">'+esc(x.d)+'</p><div class="gh"></div><div class="row"><button class="btn p ck">Yoxla</button><button class="btn hn">İpucu (−10 bal)</button><button class="btn rs">Sıfırla</button><span class="sm mt"></span></div><div class="hs"></div><div class="fb" role="status"></div>';
+ let g,hints,tries;const q=s=>host.querySelector(s),meta=()=>q('.mt').textContent='Cəhd: '+tries+' · İpucu: '+hints+'/3';
+ const init=()=>{g=Grid(q('.gh'),x.data,x.tg);hints=0;tries=0;q('.hs').innerHTML='';q('.fb').className='fb';meta()};init();
+ q('.rs').onclick=init;
+ q('.hn').onclick=()=>{if(hints>=3)return;hints++;q('.hs').innerHTML=x.h.slice(0,hints).map((t,i)=>'<div class="hint"><b>İpucu '+(i+1)+':</b> '+esc(t)+'</div>').join('');meta()};
+ q('.ck').onclick=()=>{if(document.activeElement.blur)document.activeElement.blur();tries++;let sum=0,msg=[];
+  x.tg.forEach(t=>{const v=val(g,t.c),raw=String(g.data[t.c]===undefined?'':g.data[t.c]).toUpperCase(),ok=typeof t.v==='number'?(typeof v==='number'&&Math.abs(v-t.v)<.01):v===t.v,uf=raw.includes(t.m);
+   if(ok&&uf)sum+=100;else if(ok){sum+=60;msg.push(t.c+': nəticə düzgündür, lakin düstur tələb olunan formada deyil ('+t.m+' istifadə edin).')}else msg.push(t.c+': gözlənilən nəticə alınmadı'+(String(v)[0]==='#'?' ('+v+')':'')+'.')});
+  const base=Math.round(sum/x.tg.length),sc=base>0?Math.max(10,base-10*hints):0,fb=q('.fb');best[key]=Math.max(best[key]===undefined?-1:best[key],sc);tryLog[key]=(tryLog[key]||0)+1;save();
+  if(base===100){fb.className='fb ok';fb.innerHTML='<b>Əla! '+sc+' bal.</b> Bütün xanalar düzgündür'+(hints?' (ipucu cəriməsi: −'+10*hints+')':'')+'.'}
+  else if(base>0){fb.className='fb pt';fb.innerHTML='<b>Qismən: '+sc+' bal.</b><br>'+esc(msg.join(' | '))}
+  else{fb.className='fb no';fb.innerHTML='<b>Hələ düzgün deyil.</b><br>'+esc(msg.join(' | '))+'<br>İpucu düyməsindən istifadə edə bilərsiniz.'}
+  meta();side()}}
+let cur=0;
+const keys=[];L.forEach((l,i)=>l.ex.forEach((x,j)=>keys.push(i+'.'+j)));
+const lessonDone=i=>L[i].ex.every((x,j)=>best[i+'.'+j]>=70);
+function side(){const done=keys.filter(k=>best[k]>=70).length;$('pb').style.width=done/keys.length*100+'%';$('pt').textContent=done+' / '+keys.length+' tapşırıq tamamlanıb'+(done===keys.length?' — sertifikat hazırdır 🎓':'');
+ $('list').innerHTML=L.map((l,i)=>'<button class="lsn" data-i="'+i+'"'+(i===cur?' aria-current="true"':'')+'><span class="dot'+(lessonDone(i)?' done':'')+'">'+(lessonDone(i)?'✓':i+1)+'</span><span>'+esc(l.n.replace(/^\d+\.\s*/,''))+'</span></button>').join('')}
+function show(i){cur=i;const l=L[i];$('page').innerHTML='<h1>'+l.n+'</h1>'+l.tx+'<h2>Özün cəhd et</h2><p class="sm">'+l.dm+'</p><div class="card" id="sb"></div><h2>Tapşırıqlar</h2><div id="exs"></div><div class="nav"><button class="btn" id="pv"'+(i?'':' disabled')+'>← Əvvəlki dərs</button><button class="btn p" id="nx"'+(i<L.length-1?'':' disabled')+'>Növbəti dərs →</button></div>';
+ Grid($('sb'),l.demo,null,true);l.ex.forEach((x,j)=>{const d=document.createElement('div');d.className='card';$('exs').appendChild(d);Ex(d,i+'.'+j,x)});
+ $('pv').onclick=()=>{location.hash='l'+i};$('nx').onclick=()=>{location.hash='l'+(i+2)};side();window.scrollTo(0,0)}
+function view(r){$('lv').hidden=!!r;$('rv').hidden=!r;$('n-l').setAttribute('aria-selected',!r);$('n-r').setAttribute('aria-selected',!!r)}
+function route(){const h=location.hash;if(h==='#results'){view(1);results();side();window.scrollTo(0,0);return}const m=/^#l(\d+)$/.exec(h),i=m?Math.min(Math.max(+m[1]-1,0),L.length-1):0;view(0);show(i)}
+function results(){let done=0,n=0,att=0,rows='';L.forEach((l,i)=>l.ex.forEach((x,j)=>{const k=i+'.'+j,b=best[k],c=tryLog[k]||0;n++;att+=c;if(b>=70)done++;rows+='<tr><td>'+esc(x.t)+'</td><td>'+(b===undefined?'—':b+' / 100')+'</td><td>'+c+'</td><td>'+(b>=70?'Tamamlanıb':b>=0?'Davam edir':'Başlanmayıb')+'</td></tr>'}));
+ const sc=Object.values(best),avg=sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):0;
+ $('rb').innerHTML='<h1>Mənim nəticələrim</h1><p class="sm">Bu məlumatlar yalnız sizin cihazınızın brauzerində saxlanılır. Heç bir yerə göndərilmir və başqa istifadəçilər tərəfindən görünmür.</p><div class="kpis"><div class="kpi"><b>'+done+' / '+n+'</b><span>Tamamlanan tapşırıq</span></div><div class="kpi"><b>'+avg+'</b><span>Orta bal</span></div><div class="kpi"><b>'+att+'</b><span>Cəmi cəhd</span></div></div><div class="wrap" style="margin-top:14px"><table class="rt"><tr><th>Tapşırıq</th><th>Ən yaxşı bal</th><th>Cəhd</th><th>Status</th></tr>'+rows+'</table></div><div class="row"><button class="btn" id="rst">Məlumatlarımı sil</button></div>';
+ $('rst').onclick=function(){if(!this.dataset.s){this.dataset.s=1;this.textContent='Əminsiniz? Silmək üçün yenidən basın'}else{Object.keys(best).forEach(k=>delete best[k]);Object.keys(tryLog).forEach(k=>delete tryLog[k]);save();results();side()}}}
+document.addEventListener('click',e=>{const b=e.target.closest('.lsn');if(b)location.hash='l'+(+b.dataset.i+1)});
+window.addEventListener('hashchange',route);
+$('n-l').onclick=()=>{location.hash='l'+(cur+1)};$('n-r').onclick=()=>{location.hash='results'};
+route();
+</script>
+</body>
+</html>
